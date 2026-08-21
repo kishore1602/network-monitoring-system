@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Network Monitoring Report</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 40px; color: #222; }
+h1 { border-bottom: 3px solid #444; padding-bottom: 8px; }
+h2 { margin-top: 36px; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+th { background: #f0f0f0; }
+img { max-width: 100%; border: 1px solid #ddd; margin-bottom: 20px; }
+.crit { color: #b00; font-weight: bold; }
+.warn { color: #c60; font-weight: bold; }
+.ok { color: #070; font-weight: bold; }
+.na { color: #888; }
+.missing { color: #888; font-style: italic; }
+.meta { color: #666; font-size: 0.9em; }
+.headline { font-size: 1.15em; background: #f6f8fa; border-left: 4px solid #070;
+             padding: 12px 16px; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<h1>Automated Network Monitoring Report</h1>
+<p class="meta">Generated 2026-08-17 17:51:16</p>
+
+<h2>Summary</h2>
+<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Monitoring period</td><td>2026-08-14 01:03:07 to 2026-08-17 15:25:20</td></tr><tr><td>Poll cycles</td><td>414</td></tr><tr><td>Measurements recorded</td><td>5760</td></tr><tr><td>Devices monitored</td><td>CORE1, CORE2, DIST1, DIST2</td></tr><tr><td>Critical alerts</td><td>52</td></tr><tr><td>Warning alerts</td><td>37</td></tr><tr><td>Recoveries logged</td><td>57</td></tr></tbody></table>
+
+<h2>Fault injection and detection latency</h2>
+<p>Faults were injected automatically by <code>chaos.py</code> at random intervals.
+Detection latency is the time between the injection and the alert that reported it.
+Poll interval is 30 seconds, so the theoretical mean is 15 seconds.</p>
+
+<div class="headline">
+14 of 14 injected faults detected &mdash; mean detection time 17.7s
+
+</div>
+
+<table><thead><tr><th>Time</th><th>Type</th><th>Injected fault</th><th>Detected after</th></tr></thead><tbody><tr><td>14:15:44</td><td>Traffic burst</td><td>DIST2 traffic burst to 1.1.1.1 (94s)</td><td><span class='ok'>30s</span></td></tr><tr><td>14:19:38</td><td>Link failure</td><td>DIST2 Ethernet1 shutdown (78s)</td><td><span class='ok'>6s</span></td></tr><tr><td>14:22:04</td><td>CPU load</td><td>DIST1 CPU load (91s)</td><td><span class='ok'>10s</span></td></tr><tr><td>14:24:46</td><td>Link failure</td><td>CORE1 Ethernet2 shutdown (83s)</td><td><span class='ok'>28s</span></td></tr><tr><td>14:37:43</td><td>CPU load</td><td>CORE1 CPU load (75s)</td><td><span class='ok'>4s</span></td></tr><tr><td>14:40:29</td><td>Link failure</td><td>DIST1 Ethernet2 shutdown (60s)</td><td><span class='ok'>18s</span></td></tr><tr><td>14:43:42</td><td>Link failure</td><td>DIST2 Ethernet1 shutdown (76s)</td><td><span class='ok'>5s</span></td></tr><tr><td>14:47:01</td><td>Traffic burst</td><td>DIST2 traffic burst to 1.1.1.1 (73s)</td><td><span class='ok'>17s</span></td></tr><tr><td>14:49:15</td><td>Link failure</td><td>DIST2 Ethernet1 shutdown (68s)</td><td><span class='ok'>2s</span></td></tr><tr><td>14:52:53</td><td>CPU load</td><td>CORE2 CPU load (89s)</td><td><span class='ok'>24s</span></td></tr><tr><td>14:56:47</td><td>Traffic burst</td><td>DIST2 traffic burst to 1.1.1.1 (86s)</td><td><span class='ok'>30s</span></td></tr><tr><td>15:00:44</td><td>Traffic burst</td><td>DIST2 traffic burst to 1.1.1.1 (83s)</td><td><span class='ok'>33s</span></td></tr><tr><td>15:12:53</td><td>Link failure</td><td>CORE2 Ethernet3 shutdown (99s)</td><td><span class='ok'>29s</span></td></tr><tr><td>15:15:39</td><td>Link failure</td><td>CORE1 Ethernet1 shutdown (70s)</td><td><span class='ok'>12s</span></td></tr></tbody></table>
+
+<h2>Per-device statistics</h2>
+<table><thead><tr><th>Device</th><th>Checks</th><th>Availability %</th><th>Peak CPU %</th><th>Peak loss %</th><th>Peak Mbps in</th></tr></thead><tbody><tr><td>CORE1</td><td>1154</td><td>96.01</td><td>100.0</td><td>100.0</td><td>7.5</td></tr><tr><td>CORE2</td><td>1154</td><td>96.01</td><td>100.0</td><td>5.0</td><td>0.0</td></tr><tr><td>DIST1</td><td>1914</td><td>98.54</td><td>100.0</td><td>0.0</td><td>0.0</td></tr><tr><td>DIST2</td><td>1538</td><td>97.85</td><td>100.0</td><td>0.0</td><td>7.4</td></tr></tbody></table>
+
+<h2>Graphs</h2>
+<h3>CPU utilisation per router</h3><img src='cpu_usage_session.png' alt='CPU utilisation per router'><h3>Packet loss - normal vs failure state</h3><img src='packet_loss_session.png' alt='Packet loss - normal vs failure state'><h3>Bandwidth per interface</h3><img src='bandwidth_session.png' alt='Bandwidth per interface'>
+
+<h2>Recent alert history</h2>
+<table><thead><tr><th>Timestamp</th><th>Severity</th><th>Event</th></tr></thead><tbody><tr><td>2026-08-17 14:45:17</td><td><span class='ok'>INFO</span></td><td>CORE1 Et3 recovered</td></tr><tr><td>2026-08-17 14:45:17</td><td><span class='ok'>INFO</span></td><td>DIST2 Et1 recovered</td></tr><tr><td>2026-08-17 14:47:18</td><td><span class='warn'>WARNING</span></td><td>CORE1 Et3 bandwidth at 76.2% of 8.0 Mbps (threshold 70.0%)</td></tr><tr><td>2026-08-17 14:47:18</td><td><span class='warn'>WARNING</span></td><td>DIST2 Et1 bandwidth at 76.2% of 8.0 Mbps (threshold 70.0%)</td></tr><tr><td>2026-08-17 14:48:17</td><td><span class='ok'>INFO</span></td><td>CORE1 Et3 bandwidth back to normal</td></tr><tr><td>2026-08-17 14:48:17</td><td><span class='ok'>INFO</span></td><td>DIST2 Et1 bandwidth back to normal</td></tr><tr><td>2026-08-17 14:49:17</td><td><span class='crit'>CRITICAL</span></td><td>CORE1 Et3 is down (status: notconnect)</td></tr><tr><td>2026-08-17 14:49:17</td><td><span class='crit'>CRITICAL</span></td><td>DIST2 Et1 is down (status: disabled)</td></tr><tr><td>2026-08-17 14:50:47</td><td><span class='ok'>INFO</span></td><td>CORE1 Et3 recovered</td></tr><tr><td>2026-08-17 14:50:47</td><td><span class='ok'>INFO</span></td><td>DIST2 Et1 recovered</td></tr><tr><td>2026-08-17 14:53:17</td><td><span class='warn'>WARNING</span></td><td>CORE2 CPU at 100.0% (threshold 80.0%)</td></tr><tr><td>2026-08-17 14:54:47</td><td><span class='ok'>INFO</span></td><td>CORE2 CPU back to normal (9.5%)</td></tr><tr><td>2026-08-17 14:57:17</td><td><span class='warn'>WARNING</span></td><td>CORE1 Et3 bandwidth at 75.0% of 8.0 Mbps (threshold 70.0%)</td></tr><tr><td>2026-08-17 14:57:17</td><td><span class='warn'>WARNING</span></td><td>DIST2 Et1 bandwidth at 75.0% of 8.0 Mbps (threshold 70.0%)</td></tr><tr><td>2026-08-17 14:58:17</td><td><span class='ok'>INFO</span></td><td>CORE1 Et3 bandwidth back to normal</td></tr><tr><td>2026-08-17 14:58:17</td><td><span class='ok'>INFO</span></td><td>DIST2 Et1 bandwidth back to normal</td></tr><tr><td>2026-08-17 15:01:17</td><td><span class='warn'>WARNING</span></td><td>CORE1 Et3 bandwidth at 80.0% of 8.0 Mbps (threshold 70.0%)</td></tr><tr><td>2026-08-17 15:01:17</td><td><span class='warn'>WARNING</span></td><td>DIST2 Et1 bandwidth at 82.5% of 8.0 Mbps (threshold 70.0%)</td></tr><tr><td>2026-08-17 15:05:50</td><td><span class='crit'>CRITICAL</span></td><td>CORE1 is unreachable</td></tr><tr><td>2026-08-17 15:05:50</td><td><span class='crit'>CRITICAL</span></td><td>CORE2 is unreachable</td></tr><tr><td>2026-08-17 15:05:50</td><td><span class='crit'>CRITICAL</span></td><td>DIST1 is unreachable</td></tr><tr><td>2026-08-17 15:05:50</td><td><span class='crit'>CRITICAL</span></td><td>DIST2 is unreachable</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='ok'>INFO</span></td><td>CORE1 is reachable again</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='ok'>INFO</span></td><td>CORE1 Et3 bandwidth back to normal</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='warn'>WARNING</span></td><td>DIST1 CPU at 94.4% (threshold 80.0%)</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='ok'>INFO</span></td><td>DIST1 is reachable again</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='warn'>WARNING</span></td><td>DIST2 CPU at 80.8% (threshold 80.0%)</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='ok'>INFO</span></td><td>DIST2 is reachable again</td></tr><tr><td>2026-08-17 15:12:31</td><td><span class='ok'>INFO</span></td><td>DIST2 Et1 bandwidth back to normal</td></tr><tr><td>2026-08-17 15:12:54</td><td><span class='ok'>INFO</span></td><td>CORE2 is reachable again</td></tr><tr><td>2026-08-17 15:12:54</td><td><span class='ok'>INFO</span></td><td>DIST1 CPU back to normal (6.5%)</td></tr><tr><td>2026-08-17 15:12:54</td><td><span class='ok'>INFO</span></td><td>DIST2 CPU back to normal (3.1%)</td></tr><tr><td>2026-08-17 15:13:22</td><td><span class='crit'>CRITICAL</span></td><td>CORE2 Et3 is down (status: disabled)</td></tr><tr><td>2026-08-17 15:13:22</td><td><span class='crit'>CRITICAL</span></td><td>DIST2 Et2 is down (status: notconnect)</td></tr><tr><td>2026-08-17 15:14:52</td><td><span class='ok'>INFO</span></td><td>CORE2 Et3 recovered</td></tr><tr><td>2026-08-17 15:14:52</td><td><span class='ok'>INFO</span></td><td>DIST2 Et2 recovered</td></tr><tr><td>2026-08-17 15:15:51</td><td><span class='crit'>CRITICAL</span></td><td>CORE1 Et1 is down (status: disabled)</td></tr><tr><td>2026-08-17 15:15:51</td><td><span class='crit'>CRITICAL</span></td><td>CORE2 Et1 is down (status: notconnect)</td></tr><tr><td>2026-08-17 15:16:51</td><td><span class='ok'>INFO</span></td><td>CORE1 Et1 recovered</td></tr><tr><td>2026-08-17 15:16:51</td><td><span class='ok'>INFO</span></td><td>CORE2 Et1 recovered</td></tr></tbody></table>
+
+</body>
+</html>
